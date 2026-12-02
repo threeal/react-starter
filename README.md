@@ -25,7 +25,6 @@ lefthook install
 Replace or extend the template files to fit your project:
 
 - **`src/`** — Replace the placeholder pages, components, and tests with your own code.
-- **`CLAUDE.md`** — Replace with guidance specific to your project.
 - **`index.html`** — Update the page title, icon, and other metadata.
 - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
 - **`README.md`** — Replace with a description of your project.
