@@ -1,0 +1,43 @@
+name: Release
+on:
+  push:
+    tags: ["**"]
+jobs:
+  draft:
+    name: Draft
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - name: Create draft release
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --draft --generate-notes
+
+  build:
+    name: Build
+    needs: draft
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup pnpm
+        uses: threeal/setup-pnpm-action@v2.1.0
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build
+        run: pnpm vite build
+
+      - name: Archive build
+        run: tar -czf dist.tar.gz dist
+
+      - name: Upload build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" dist.tar.gz --clobber
