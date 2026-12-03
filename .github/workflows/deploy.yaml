@@ -43,8 +43,8 @@ jobs:
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
           preCommands: >
             pnpm wrangler pages project list --json
-            | jq -e --arg name ${{ vars.CLOUDFLARE_PROJECT_NAME }} 'any(.[]; ."Project Name" == $name)'
-            || pnpm wrangler pages project create ${{ vars.CLOUDFLARE_PROJECT_NAME }} --production-branch production
+            | jq -e --arg name ${{ github.event.repository.name }} 'any(.[]; ."Project Name" == $name)'
+            || pnpm wrangler pages project create ${{ github.event.repository.name }} --production-branch production
           command:
-            pages deploy dist --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }}
+            pages deploy dist --project-name=${{ github.event.repository.name }}
             --branch=${{ github.event_name == 'release' && 'production' || github.head_ref || github.ref_name }}
