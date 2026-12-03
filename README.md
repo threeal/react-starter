@@ -53,16 +53,9 @@ After committing, push to `main` or open a pull request from another branch — 
 
 ## Deploying
 
-Authenticate Wrangler and create an empty Cloudflare Pages project:
+Pick a name for your Cloudflare Pages project and add it as the `CLOUDFLARE_PROJECT_NAME` GitHub Actions variable. The Deploy workflow creates the project on its first run.
 
-```sh
-pnpm wrangler login
-pnpm wrangler pages project create <project-name> --production-branch production
-```
-
-Add `<project-name>` as the `CLOUDFLARE_PROJECT_NAME` GitHub Actions variable.
-
-Generate a Cloudflare API token scoped to `Account > Cloudflare Pages > Edit` for that account — see [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) for the exact steps. Add it, along with your Cloudflare account ID, as the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Actions secrets.
+Generate a Cloudflare API token scoped to `Account > Cloudflare Pages > Edit` for your account — see [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) for the exact steps. Add it, along with your Cloudflare account ID, as the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Actions secrets.
 
 Then push to `main` or open a pull request — the Deploy workflow will build the app and publish it to Cloudflare Pages as a preview deployment, with the one for `main` at `main.<project-name>.pages.dev` serving as staging. Production only changes when you publish a release (see [Releasing](#releasing)).
 
