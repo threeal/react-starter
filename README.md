@@ -53,11 +53,9 @@ After committing, push to `main` or open a pull request from another branch — 
 
 ## Deploying
 
-Pick a name for your Cloudflare Pages project and add it as the `CLOUDFLARE_PROJECT_NAME` GitHub Actions variable. The Deploy workflow creates the project on its first run.
-
 Generate a Cloudflare API token scoped to `Account > Cloudflare Pages > Edit` for your account — see [Create an API token](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/) for the exact steps. Add it, along with your Cloudflare account ID, as the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Actions secrets.
 
-Then push to `main` or open a pull request — the Deploy workflow will build the app and publish it to Cloudflare Pages as a preview deployment, with the one for `main` at `main.<project-name>.pages.dev` serving as staging. Production only changes when you publish a release (see [Releasing](#releasing)).
+Then push to `main` or open a pull request — the Deploy workflow will create a Cloudflare Pages project named after the repository if there isn't one yet, then build the app and publish it there as a preview deployment, with the one for `main` at `main.<repository-name>.pages.dev` serving as staging. Production only changes when you publish a release (see [Releasing](#releasing)).
 
 ## Releasing
 
