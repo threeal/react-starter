@@ -24,16 +24,7 @@ jobs:
         run: pnpm install
 
       - name: Build
-        if: github.event_name != 'release'
         run: pnpm vite build
-
-      - name: Download build
-        if: github.event_name == 'release'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download "$GITHUB_REF_NAME" --pattern dist.tar.gz
-          tar -xzf dist.tar.gz
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v4.1.3
