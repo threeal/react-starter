@@ -5,6 +5,7 @@ import Description from "../components/Description.tsx";
 
 /**
  * Renders the page shown for unknown paths, with a button that navigates back home.
+ *
  * @returns The not-found page content.
  */
 export default function NotFoundPage() {

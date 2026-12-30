@@ -5,6 +5,7 @@ import Description from "../components/Description.tsx";
 
 /**
  * Renders the home page, with a button that counts how many times it's clicked.
+ *
  * @returns The home page content.
  */
 export default function HomePage() {
