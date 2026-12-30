@@ -14,7 +14,7 @@ export default function HomePage() {
       <Description>Click the button to increase the counter.</Description>
       <Button
         onClick={() => {
-          setCount((count) => count + 1);
+          setCount((current) => current + 1);
         }}
       >
         count is {count}
