@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from "react";
+
 import styles from "./Button.module.css";
 
 /**
