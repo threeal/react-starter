@@ -1,3 +1,4 @@
 {
-  "extends": "@tsconfig/vite-react"
+  "extends": "@tsconfig/vite-react",
+  "include": ["*.ts", "src"]
 }
