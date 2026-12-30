@@ -13,4 +13,4 @@ pre-commit:
       run: pnpm eslint --fix --max-warnings 0
 
     - name: fix formatting
-      run: pnpm prettier --write .
+      run: pnpm oxfmt
